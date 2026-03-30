@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekstrekke — 16 bibeltekster om Jesus og evangeliet (fullversjon)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F7F3ED;
+  --bg-warm: #F0EBE1;
+  --surface: #FFFFFF;
+  --surface-alt: #FAF7F2;
+  --ink: #2A2520;
+  --ink-muted: #6B6560;
+  --ink-light: #9B9590;
+  --accent: #2B5C8A;
+  --accent-deep: #1A3D5C;
+  --accent-light: #E8F0F8;
+  --gold: #B8943E;
+  --gold-light: #F5EDD8;
+  --gt-color: #6B7F3A;
+  --gt-bg: #F2F5E8;
+  --gt-border: #C5D49A;
+  --nt-color: #2B5C8A;
+  --nt-bg: #EBF2F8;
+  --nt-border: #A8C8E8;
+  --alt-color: #8B6B4A;
+  --alt-bg: #F8F2EB;
+  --alt-border: #D4C0A8;
+  --encounter-color: #7A5080;
+  --encounter-bg: #F5EEF8;
+  --encounter-border: #C8A8D8;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(42,37,32,0.06);
+  --shadow-md: 0 4px 16px rgba(42,37,32,0.08);
+  --shadow-lg: 0 8px 32px rgba(42,37,32,0.1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(43,92,138,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(184,148,62,0.06) 0%, transparent 60%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232A2520' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  animation: fadeUp 0.8s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-bottom: 2.5rem;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--ink-light);
+}
+
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  animation: pulse 2s ease-in-out infinite;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(4px); }
+}
+
+/* ===== NAV ===== */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,243,237,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(42,37,32,0.08);
+  transition: var(--transition);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ===== PROGRESS ARC ===== */
+.arc-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem 1rem;
+}
+
+.arc-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.arc-subtitle {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.arc-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 160px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.arc-svg {
+  width: 100%;
+  max-width: 900px;
+  height: 160px;
+}
+
+.arc-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 2s ease-out;
+}
+
+.arc-path.visible {
+  stroke-dashoffset: 0;
+}
+
+.arc-dot {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.arc-dot.visible { opacity: 1; }
+.arc-dot.alt { stroke: var(--alt-color); stroke-dasharray: 3 2; }
+.arc-dot.encounter { stroke: var(--encounter-color); stroke-dasharray: 3 2; }
+
+.arc-label {
+  font-family: var(--font-body);
+  font-size: 8px;
+  fill: var(--ink-muted);
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.arc-label.visible { opacity: 1; }
+
+.arc-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.arc-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+
+.legend-dot.gt { border-color: var(--gt-color); background: var(--gt-bg); }
+.legend-dot.nt { border-color: var(--nt-color); background: var(--nt-bg); }
+.legend-dot.alt { border-color: var(--alt-color); background: var(--alt-bg); border-style: dashed; }
+.legend-dot.encounter { border-color: var(--encounter-color); background: var(--encounter-bg); border-style: dashed; }
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  max-width: 1200px;
+  margin: 3rem auto 1.5rem;
+  padding: 0 2rem;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.section-header p {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  max-width: 640px;
+  font-style: italic;
+}
+
+.section-divider {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(42,37,32,0.1), transparent);
+}
+
+/* ===== TEXT CARDS ===== */
+.text-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.text-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(42,37,32,0.06);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.text-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.text-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.text-card.type-gt .card-header { border-left: 4px solid var(--gt-color); }
+.text-card.type-nt .card-header { border-left: 4px solid var(--nt-color); }
+.text-card.type-alt .card-header { border-left: 4px solid var(--alt-color); border-left-style: dashed; }
+.text-card.type-encounter .card-header { border-left: 4px solid var(--encounter-color); border-left-style: dashed; }
+
+.text-card.type-alt { background: var(--alt-bg); border-color: var(--alt-border); opacity: 0.92; }
+.text-card.type-encounter { background: var(--encounter-bg); border-color: var(--encounter-border); opacity: 0.92; }
+
+.card-header {
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-nr {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 2.2rem;
+  color: var(--ink-light);
+}
+
+.type-gt .card-nr { color: var(--gt-color); }
+.type-nt .card-nr { color: var(--nt-color); }
+.type-alt .card-nr { color: var(--alt-color); }
+.type-encounter .card-nr { color: var(--encounter-color); }
+
+.card-title-group { flex: 1; }
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.card-refs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ref-tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: var(--bg-warm);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ref-tag.kort { background: var(--accent-light); color: var(--accent); }
+.ref-tag.lang { background: var(--gold-light); color: var(--gold); }
+.ref-tag.utvidet { background: #F0E8F5; color: #6B4A80; }
+
+.card-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  transition: var(--transition);
+}
+
+.card-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--ink-light);
+  transition: transform 0.3s ease;
+}
+
+.text-card.open .card-toggle svg {
+  transform: rotate(180deg);
+}
+
+.text-card.open .card-toggle {
+  background: var(--accent-light);
+}
+
+.text-card.open .card-toggle svg {
+  stroke: var(--accent);
+}
+
+.card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.text-card.open .card-body {
+  max-height: 2500px;
+}
+
+.card-body-inner {
+  padding: 0 1.5rem 1.5rem;
+  padding-left: calc(1.5rem + 3.2rem);
+}
+
+.card-utvidet {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(42,37,32,0.05);
+}
+
+.card-utvidet-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B4A80;
+  margin-bottom: 0.3rem;
+}
+
+.card-utvidet-ref {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.card-utvidet-note {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.card-rationale {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rationale-item h4 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.rationale-item.teologisk h4 { color: var(--accent-deep); }
+.rationale-item.praktisk h4 { color: var(--gold); }
+.rationale-item.pedagogisk h4 { color: var(--gt-color); }
+
+.rationale-item p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* Alt card single-column begrunnelse */
+.card-begrunnelse {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.alt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.alt-badge.alt { background: var(--alt-bg); color: var(--alt-color); border: 1px solid var(--alt-border); }
+.alt-badge.encounter { background: var(--encounter-bg); color: var(--encounter-color); border: 1px solid var(--encounter-border); }
+
+/* ===== PRINCIPLES ===== */
+.principles {
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.principle-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border: 1px solid rgba(42,37,32,0.06);
+}
+
+.principle-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.principle-card p {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* ===== TABLE SECTION ===== */
+.table-section {
+  max-width: 1200px;
+  margin: 2rem auto 3rem;
+  padding: 0 2rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(42,37,32,0.08);
+  box-shadow: var(--shadow-sm);
+}
+
+.overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+
+.overview-table th {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--accent-deep);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.overview-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(42,37,32,0.05);
+  vertical-align: top;
+}
+
+.overview-table tr:nth-child(even) td {
+  background: var(--surface-alt);
+}
+
+.overview-table .nr-cell {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  width: 40px;
+}
+
+.overview-table .title-cell {
+  font-weight: 500;
+  min-width: 200px;
+}
+
+.overview-table .ref-cell {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* ===== FOOTER ===== */
+.page-footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--ink-light);
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(42,37,32,0.06);
+  margin-top: 2rem;
+}
+
+.page-footer .soli {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ===== FILTER TABS ===== */
+.filter-bar {
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid rgba(42,37,32,0.12);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-title { font-size: 0.9rem; }
+  .nav-links a { font-size: 0.65rem; padding: 0.3rem 0.5rem; }
+  .card-body-inner { padding-left: 1.5rem; }
+  .card-header { padding: 1rem 1rem; }
+  .card-nr { font-size: 1.3rem; min-width: 1.8rem; }
+  .card-title { font-size: 1.1rem; }
+  .hero { min-height: 70vh; padding: 3rem 1.5rem; }
+  .arc-visual { height: 120px; }
+  .arc-svg { height: 120px; }
+  .principles-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero-meta { flex-direction: column; align-items: center; gap: 0.5rem; }
+  .card-refs { gap: 0.3rem; }
+  .ref-tag { font-size: 0.65rem; }
+  .filter-bar { gap: 0.3rem; }
+  .filter-btn { font-size: 0.7rem; padding: 0.35rem 0.7rem; }
+}
+
+/* ===== EXPAND ALL ===== */
+.expand-all {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.expand-btn {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Teologisk innspill til redaksjonskomiteen</div>
+    <h1>16 tekster om <em>Jesus</em> og evangeliet</h1>
+    <p class="hero-subtitle">Forslag til tekstrekke for illustrert introduksjonsbok — fra skapelsen til den nye skapelsen</p>
+    <div class="hero-meta">
+      <span>📖 5 GT + 11 NT tekster</span>
+      <span>✦ Kort, lang og utvidet versjon</span>
+      <span>🔀 10 alternative tekster</span>
+    </div>
+  </div>
+  <a href="#arc" class="hero-scroll">Bla ned ↓</a>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-title">Tekstrekke</div>
+    <div class="nav-links">
+      <a href="#arc">Oversikt</a>
+      <a href="#prinsipper">Prinsipper</a>
+      <a href="#gt-section">GT</a>
+      <a href="#nt-section">NT</a>
+      <a href="#tabell">Tabell</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ARC -->
+<section class="arc-section" id="arc">
+  <h2 class="arc-title">Den narrative buen</h2>
+  <p class="arc-subtitle">Fra skapelsens godhet til den nye skapelsens fullendelse — med alternativer plassert i kronologisk kontekst</p>
+  <div class="arc-visual">
+    <svg class="arc-svg" viewBox="0 0 900 160" preserveAspectRatio="xMidYMid meet" id="arcSvg"></svg>
+  </div>
+  <div class="arc-legend">
+    <span><span class="legend-dot gt"></span>Det gamle testamentet</span>
+    <span><span class="legend-dot nt"></span>Det nye testamentet</span>
+    <span><span class="legend-dot alt"></span>Alternativ (frelseshistorie)</span>
+    <span><span class="legend-dot encounter"></span>Alternativ (Jesu møter)</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRINCIPLES -->
+<section class="section-header" id="prinsipper">
+  <h2>Prinsipper</h2>
+  <p>Grunnlaget for utvalget av de 16 tekstene</p>
+</section>
+<div class="principles">
+  <div class="principles-grid" id="principlesGrid"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- GT SECTION -->
+<section class="section-header" id="gt-section">
+  <h2>Del I: Det gamle testamentet — Løftet</h2>
+  <p>Fem tekster som gir bakteppet: Guds gode skapelse, menneskets opprør, Guds løfte til Abraham, og profetiene som peker mot en kommende frelser.</p>
+</section>
+
+<!-- Filter -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">Alle tekster</button>
+  <button class="filter-btn" data-filter="main">Kun hovedtekster</button>
+  <button class="filter-btn" data-filter="alt">Kun alternativer</button>
+</div>
+
+<div class="expand-all"><button class="expand-btn" id="expandAll">Vis alle detaljer</button></div>
+<div class="text-grid" id="gtGrid"></div>
+
+<div class="section-divider"></div>
+
+<!-- NT SECTION -->
+<section class="section-header" id="nt-section">
+  <h2>Del II: Det nye testamentet — Oppfyllelsen</h2>
+  <p>Elleve tekster som viser hvordan løftene oppfylles i Jesus: hans komme, liv, lære, død, oppstandelse, og betydningen for oss — og for fremtiden.</p>
+</section>
+
+<div class="expand-all"><button class="expand-btn" onclick="toggleAllCards()">Vis alle detaljer</button></div>
+<div class="text-grid" id="ntGrid"></div>
+
+<div class="section-divider"></div>
+
+<!-- TABLE -->
+<section class="section-header" id="tabell">
+  <h2>Oversiktstabell</h2>
+  <p>Alle 16 hovedtekster med kort, lang og utvidet referanse</p>
+</section>
+<div class="table-section">
+  <div class="table-wrap">
+    <table class="overview-table" id="overviewTable"></table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="soli">Soli Deo Gloria</div>
+  <p>Utarbeidet av Eirik B. Fjellestad · Teologisk rådgiver · Mars 2026</p>
+  <p style="margin-top:0.3rem;">Referanser: Gjennom Bibelen (FriBU, 2023) · Discovery Bible Study (DBS)</p>
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const allTexts = [
+  // GT main
+  { nr: 1, title: "Skapelsen — Guds gode hensikt", kort: "1 Mos 1,1–5.26–31", lang: "1 Mos 1,1–2,3", utvidet: "1 Mos 1–2", utvidetNote: "Hele skapelsesberetningen inkludert den andre skapelsesfortellingen (kap. 2) med hagen, treet og relasjonen mellom mennesket og Gud. Gir et rikere bilde av hva som står på spill når fallet kommer.", type: "gt", category: "main", section: "gt",
+    teologisk: "Skapelsesberetningen etablerer Bibelens grunnleggende premisser: Gud er skaper, verden er god, og mennesket er skapt i Guds bilde med verdighet og oppdrag. Dette er utgangspunktet for hele frelseshistorien — uten forståelse av hva som var «godt» gir heller ikke fallet og frelsen mening.",
+    praktisk: "Teksten er universelt gjenkjennelig og gir et naturlig startpunkt for samtale: Hvem er denne Gud? Hva sier det om oss at vi er skapt i hans bilde? Teksten fungerer som en åpning som vekker undring snarere enn debatt.",
+    pedagogisk: "Den korte versjonen fokuserer på Guds skaperkraft (v.1–5) og menneskets særstilling (v.26–31), og gir kjernen uten å kreve lang lesetid. Den lange versjonen gir hele rytmen i skapelsesuken og hvilen — et poetisk og meditativt utgangspunkt."
+  },
+  { nr: 2, title: "Syndefallet — Menneskets opprør", kort: "1 Mos 3,1–15", lang: "1 Mos 3,1–24", utvidet: "1 Mos 3–4", utvidetNote: "Inkluderer Kain og Abel (kap. 4), som viser hvordan syndens konsekvenser umiddelbart eskalerer fra ulydighet til broderdrap. Gir et sterkt bilde av syndens spredning og Guds fortsatte nærvær også etter fallet.", type: "gt", category: "main", section: "gt",
+    teologisk: "Syndefallet forklarer hvorfor verden er som den er — brutt relasjon med Gud, skam, skyld, og død. Vers 15 (proto-evangeliet) er avgjørende: allerede her gir Gud et løfte om at kvinnens ætt skal knuse slangens hode. Dette er evangeliets første glimt.",
+    praktisk: "De fleste mennesker kjenner igjen erfaringen av å velge feil, av skam og av brutte relasjoner. Teksten inviterer til identifikasjon uten å moralisere. Den stiller spørsmålet: Hva skjedde med det gode Gud skapte?",
+    pedagogisk: "Den korte versjonen (v.1–15) dekker fristelsen, fallet og Guds første løfte — dette er den teologisk viktigste delen. Den lange versjonen inkluderer konsekvensene og utdrivelsen, som gir dybde til fortellingen."
+  },
+  // ALT: Syndefloden — between 2 and 3
+  { nr: "A1", title: "Syndefloden — Guds dom og nye start", kort: "1 Mos 6,5–8; 8,15–22; 9,8–17", lang: null, utvidet: null, type: "alt", category: "alt", section: "gt",
+    begrunnelse: "Syndefloden viser alvoret i synden og Guds vilje til å dømme, men også hans nåde (Noa) og paktstrofasthet (regnbuen). Teologisk viktig fordi den viser at ytre «renselse» ikke løser hjertets problem — verden etter floden er like fallen. Dette forbereder behovet for en indre forvandling (den nye pakt). Utelatt fra hovedlisten fordi Abraham-pakten (tekst 3) dekker vendepunktet fra dom til løfte mer effektivt innenfor 16 tekster."
+  },
+  { nr: 3, title: "Abrahams pakt — Guds løfte om velsignelse", kort: "1 Mos 12,1–3", lang: "1 Mos 12,1–9; 15,1–6", utvidet: "1 Mos 12; 15; 17,1–8", utvidetNote: "Gir hele Abrahams kallshistorie (kap. 12), den dramatiske paktsslutningen med dyreoffer og Guds ild (kap. 15), og omskjæringspakten med navnebyttet (17,1–8). Viser hvordan Guds løfte utdypes og bekreftes over tid.", type: "gt", category: "main", section: "gt",
+    teologisk: "Abrahampakten er Bibelens store vendepunkt etter syndefallet og Babel: Gud starter ikke på nytt med katastrofe (flom) eller dom, men med et løfte til én mann — gjennom ham skal alle folkeslag velsignes. Dette er røtter for evangeliets universelle rekkevidde. 1 Mos 15,6 («Abram trodde Herren, og det ble regnet ham til rettferdighet») er nøkkelen til Paulus' evangelieforkynnelse.",
+    praktisk: "Teksten viser at Guds plan for å redde verden ikke handler om prestasjon, men om tillit. Abrahams tro — ikke hans lydighet — er det som regnes til rettferdighet. Dette er radikalt og samtalevennlig.",
+    pedagogisk: "Den korte versjonen (12,1–3) gir selve løftet i konsentrert form — tre vers som bærer hele den bibelske fortellingen videre. Den lange versjonen legger til Abrahams respons og paktsslutningen i kap. 15, som gir dybde og dramatikk."
+  },
+  // ALT: Folket ønsker en konge
+  { nr: "A2", title: "Folket ønsker en konge — 1 Samuel 8", kort: "1 Sam 8,4–22", lang: null, utvidet: null, type: "alt", category: "alt", section: "gt",
+    begrunnelse: "Israel ber om en synlig, menneskelig konge «slik som de andre folkene har.» Gud tolker dette som avvisning av hans eget kongedømme. Teksten er teologisk rik fordi den viser menneskets ønske om en leder de kan se — noe som peker mot Jesus som den sanne kongen. Utelatt fordi den krever mye kontekst om dommertiden, og fordi Mark 8 (tekst 10) allerede stiller kongedømme-spørsmålet direkte gjennom Jesus."
+  },
+  // ALT: David
+  { nr: "A3", title: "David — mannen etter Guds hjerte, men utilstrekkelig", kort: "2 Sam 7,1–17", lang: null, utvidet: null, type: "alt", category: "alt", section: "gt",
+    begrunnelse: "Guds pakt med David — løftet om en evig trone — er en av Bibelens viktigste messianske profetier. Davidspakten er grunnen til at Jesus kalles «Davids sønn.» Samtidig viser Davids liv (Batseba, Uria) at selv den beste menneskelige kongen kommer til kort. Utelatt fordi Jesaja 9 og 53 allerede dekker den profetiske linjen, og fordi Davidspakten krever kontekst som er vanskelig å komprimere i en illustrert bok med 16 tekster."
+  },
+  { nr: 4, title: "Fredsfyrsten — Jesaja om den kommende kongen", kort: "Jes 9,6–7", lang: "Jes 9,1–7", utvidet: "Jes 7,10–14; 9,1–7; 11,1–10", utvidetNote: "Tre messianske profetier lest i sammenheng: Immanuel-tegnet (7,14 — «en jomfru skal bli med barn»), Fredsfyrsten (9,6–7) og skuddet fra Isais stubb (11,1–10 — Messias som rettferdig dommer og fredsskaper). Hopper mellom kapitlene, men gir et målrettet bilde av Jesajas samlede Messias-visjon.", type: "gt", category: "main", section: "gt",
+    teologisk: "Jesajas første kristusprofeti maler bildet av en konge som er «Under, Rådgiver, Veldig Gud, Evig Far, Fredsfyrste». Profetien peker mot en som er mer enn et vanlig menneske — Gud selv trer inn i historien. Denne teksten knytter GT-forventningene direkte til julens budskap.",
+    praktisk: "Teksten er direkte knyttet til jul og er gjenkjennelig for mange. Den aktualiserer boken som julegave og gir et naturlig samtalepunkt: Hvem er dette barnet som beskrives med slike titler? Øysteins ønske om juleaktualisering oppfylles her.",
+    pedagogisk: "Den korte versjonen (v.6–7) er selve profetiens kjerne — to vers som er kraftfulle nok til å stå alene. Den lange versjonen gir konteksten om mørket som viker for lyset, som forsterker den messianske forventningen."
+  },
+  { nr: 5, title: "Den lidende tjener — Jesaja om stedfortrederen", kort: "Jes 53,1–6", lang: "Jes 52,13–53,12", utvidet: null, utvidetNote: null, type: "gt", category: "main", section: "gt",
+    teologisk: "Jesaja 53 er Det gamle testamentets mest detaljerte profeti om Jesu lidelse og stedfortredende død. «Han ble såret for våre overtredelser» (v.5) er en teologisk bro mellom GT-offersystemet og korset. Teksten besvarer spørsmålet: Hvorfor måtte Jesus dø?",
+    praktisk: "Teksten er direkte knyttet til påske og korsfestelsen. Den aktualiserer boken som påskebok. Mange blir grepet av å oppdage at dette ble skrevet ca. 700 år før Jesus — det skaper undring og nysgjerrighet.",
+    pedagogisk: "Den korte versjonen (53,1–6) gir det mest kjente avsnittet med den stedfortredende lidelsen. Den lange versjonen (52,13–53,12) inkluderer tjenernes opphøyelse og Guds plan bak lidelsen, og gir den fulle teologiske buen. Lang versjon er allerede kompakt nok til å fungere som utvidet lesning."
+  },
+  // NT main
+  { nr: 6, title: "Ordet ble menneske — Inkarnasjonen", kort: "Joh 1,1–5.14", lang: "Joh 1,1–18", utvidet: "Joh 1,1–34", utvidetNote: "Inkluderer Døperen Johannes' vitnesbyrd og de første disiplenes møte med Jesus («Kom og se!»). Gir en overgang fra teologi til fortelling — fra hvem Jesus er til hvordan mennesker reagerer når de møter ham.", type: "nt", category: "main", section: "nt",
+    teologisk: "Johannes-prologen er Bibelens mest komprimerte teologiske tekst om hvem Jesus er: det evige Ordet som var hos Gud og var Gud, og som ble kjøtt og blod. Teksten knytter Jesus tilbake til skapelsen («I begynnelsen»), og viser at inkarnasjonen ikke er en nødløsning, men Guds evige plan.",
+    praktisk: "Teksten gir et filosofisk og poetisk inntak til Jesus som også appellerer til tenkere og søkere. Den inviterer til store spørsmål: Hva betyr det at Gud ble menneske? Joh 1 kompletterer Lukas 2 — én gir det teologiske, den andre det konkrete.",
+    pedagogisk: "Den korte versjonen (v.1–5.14) gir kjernen: Ordet var Gud, og Ordet ble menneske. Den lange versjonen utfolder dette med Johannes' vitnesbyrd, verdens avvisning, og «nåde over nåde» — en rikere meditasjonstekst."
+  },
+  { nr: 7, title: "Jesus er født — Juleevangeliet", kort: "Luk 2,8–14", lang: "Luk 2,1–20", utvidet: "Luk 1,26–38; 2,1–20", utvidetNote: "Inkluderer Marias bebudelse (1,26–38), som gir inkarnasjonen et personlig ansikt: en ung kvinne som sier ja til Guds plan. Hopp fra 1,38 til 2,1, men sammenhengen er tydelig. Gir et rikere julenarrativ.", type: "nt", category: "main", section: "nt",
+    teologisk: "Lukas' julefortelling viser inkarnasjonen i praksis: Gud kommer ikke med makt og prakt, men som et sårbart barn i en fôrkrybbe, åpenbart først for gjetere — samfunnets utstøtte. Dette er evangeliets sosiale signatur: Guds rike snur opp ned på verdens verdier.",
+    praktisk: "Dette er Norges mest kjente bibeltekst. Nesten alle har et forhold til juleevangeliet, og det gir et umiddelbart gjenkjennelig inntak. Teksten gir naturlige samtalepunkter: Hvorfor nettopp gjetere? Hva betyr «fred på jorden»? Sammen med Jes 9 forankrer denne teksten boken som julegave.",
+    pedagogisk: "Den korte versjonen (v.8–14) fokuserer på engelens budskap og det himmelske koret — selve kjernefortellingen. Den lange versjonen gir den historiske rammen (folketellingen) og gjeternes respons, som gjør fortellingen mer levende."
+  },
+  { nr: 8, title: "Fristelsen — Jesus velger en annen vei", kort: "Matt 4,1–4.8–11", lang: "Matt 4,1–11", utvidet: "Matt 3,13–4,11", utvidetNote: "Inkluderer Jesu dåp (3,13–17) med røsten fra himmelen: «Dette er min Sønn, den elskede.» Dåpen gir identiteten, fristelsen tester den. Sammenhengen mellom de to scenene er teologisk kraftfull.", type: "nt", category: "main", section: "nt",
+    teologisk: "Jesu fristelse i ørkenen er en nøkkelscene som viser hva slags Messias Jesus er — og ikke er. Han avviser makt, spektakulære tegn og verdslig herredømme. I stedet velger han lydighet, ydmykhet og Guds ord. Jesus er den nye Adam som ikke faller, og den nye Israel som består prøven.",
+    praktisk: "Teksten utfordrer populærkulturens bilde av makt og suksess. Jesus velger svakhetens vei — det er provoserende og fascinerende. For nye kristne og søkere reiser dette spørsmålet: Hva slags leder er dette?",
+    pedagogisk: "Den korte versjonen hopper over den andre fristelsen og fokuserer på brød-fristelsen (guddommelig makt for eget behov) og kongedømmefristelsen (verdens makt). Den lange versjonen gir alle tre fristelsene og det fulle bildet av Jesu karakter."
+  },
+  // ALT: Kvinnen ved brønnen — after 8
+  { nr: "B1", title: "Kvinnen ved brønnen — Johannes 4", kort: "Joh 4,7–26", lang: "Joh 4,1–30", utvidet: null, type: "encounter", category: "encounter", section: "nt",
+    begrunnelse: "Jesus bryter tre sosiale grenser samtidig: kjønn, etnisitet og moral. Han snakker med en samaritansk kvinne med et utrøstelig privatliv — og tilbyr henne «levende vann.» Teksten viser Jesus som aktivt oppsøker den utenforstående, og er et av evangelienes sterkeste bilder på nådens rekkevidde. Utelatt fordi hovedutvalget allerede viser nådens bredde gjennom røveren på korset (tekst 12), og fordi Johannes-prologen (tekst 6) allerede representerer Johannesevangeliet i hovedlisten. Kan erstatte tekst 8 (fristelsen) dersom redaksjonen ønsker mer mellommenneskelig fortellingsstoff."
+  },
+  // ALT: Den lamme mannen
+  { nr: "B2", title: "Den lamme mannen — Markus 2", kort: "Mark 2,1–12", lang: null, utvidet: null, type: "encounter", category: "encounter", section: "nt",
+    begrunnelse: "Fire venner river opp taket for å få sin lamme venn til Jesus. Jesus sier først «Syndene dine er tilgitt» — noe som provoserer de skriftlærde — og deretter helbreder mannen som bevis på sin myndighet til å tilgi synd. Teksten kobler helbredelse og tilgivelse, og reiser spørsmålet om Jesu identitet på en dramatisk måte. Illustrasjonsvennlig og lettfattelig. Utelatt fordi Peters bekjennelse (tekst 10) allerede reiser identitetsspørsmålet direkte, og fordi utvalget prioriterer den overordnede narrative buen fremfor enkeltmøter."
+  },
+  { nr: 9, title: "Saligprisningene og det nye hjertet — Bergprekenen", kort: "Matt 5,1–12", lang: "Matt 5,1–16; 5,21–30", utvidet: "Matt 5–7 (hele Bergprekenen)", utvidetNote: "Hele Bergprekenen gir Jesu fullstendige «programtale»: saligprisningene, antitesene, Fadervår, «døm ikke», det trange port, huset på fjell. Tre kapitler, men teksten er så kjent og så sentral at den kan fungere som utvidet lesning for dem som vil gå dypere.", type: "nt", category: "main", section: "nt",
+    teologisk: "Bergprekenen er Jesu programtale. Saligprisningene snur opp ned på hvem som er «velsignet» — de fattige i ånden, de som sørger, de saktmodige. I antitesene (5,21–30) viser Jesus at synd ikke bare handler om ytre handlinger, men om hjertets holdninger. Mord begynner med sinne, hor begynner med begjær. Jesus flytter syndens arena fra det eksterne til det interne.",
+    praktisk: "Saligprisningene er provoserende og vakre — de inviterer til samtale om hvem som egentlig er lykkelig. Antitesene er utfordrende: Ingen kan leve opp til denne standarden. Det gjør evangeliet om nåde nødvendig, og forbereder leseren for korset.",
+    pedagogisk: "Den korte versjonen (v.1–12) er de ikoniske saligprisningene — en kompakt og gripende tekst. Den lange versjonen legger til «jordens salt og verdens lys» (v.13–16) og de to første antitesene, som viser Jesu radikale etikk."
+  },
+  // ALT: Sakkeus
+  { nr: "B3", title: "Sakkeus — Lukas 19", kort: "Luk 19,1–10", lang: null, utvidet: null, type: "encounter", category: "encounter", section: "nt",
+    begrunnelse: "Den korte, foraktede tolleren som klatrer opp i et tre for å se Jesus — og opplever at Jesus stopper og inviterer seg selv hjem. «Menneskesønnen er kommet for å lete etter de bortkomne og frelse dem» (v.10) er et av Jesu mest programmatiske utsagn. Teksten er visuell, enkel og kraftfull. Utelatt fordi den er teologisk «tynn» sammenlignet med hovedlistens tekster — den illustrerer evangeliet, men forklarer det ikke. Fungerer svært godt som anbefalt tilleggstekst eller illustrasjonsgrunnlag dersom redaksjonen ønsker det."
+  },
+  // ALT: Den fortapte sønn
+  { nr: "B4", title: "Den fortapte sønn — Lukas 15", kort: "Luk 15,11–32", lang: null, utvidet: null, type: "encounter", category: "encounter", section: "nt",
+    begrunnelse: "Jesu mest kjente lignelse om en sønn som forlater sin far, ødsler alt, og vender hjem til åpne armer. Like viktig er den eldre broren som er sint over nåden. Lignelsen er evangeliet i fortellingsform og en av Bibelens mest universelt gripende tekster. Utelatt fordi hovedlistens fortellende tekster (særlig røveren på korset, tekst 12) allerede bærer det samme nådebudskapet, og fordi lignelsen er Jesu ord om evangeliet snarere enn en historisk hendelse i frelseshistorien — noe som passer mindre inn i den kronologiske strukturen. Likevel en av de sterkeste kandidatene til å erstatte en hovedtekst dersom redaksjonen ønsker det."
+  },
+  { nr: 10, title: "Hvem er Jesus? — Peters bekjennelse", kort: "Mark 8,27–33", lang: "Mark 8,27–38", utvidet: "Mark 8,27–9,8", utvidetNote: "Inkluderer forklarelsen på fjellet (9,2–8), der Peter, Jakob og Johannes ser Jesus i herlighet sammen med Moses og Elia, og røsten fra himmelen bekrefter: «Dette er min Sønn, den elskede. Hør ham!» Peters bekjennelse får sin guddommelige bekreftelse.", type: "nt", category: "main", section: "nt",
+    teologisk: "Dette er Markusevangeliets vendepunkt. Jesus stiller spørsmålet som hele denne boken kretser rundt: «Hvem sier dere at jeg er?» Peter svarer riktig — «Du er Messias» — men forstår ikke hva det betyr. Jesus korrigerer: Messias må lide og dø. Kongeveien går gjennom korset.",
+    praktisk: "Teksten stiller det mest sentrale spørsmålet direkte til leseren: Hvem tror du at Jesus er? Dette spiller direkte opp mot bokens overordnede mål. Det er en tekst som inviterer til personlig respons.",
+    pedagogisk: "Den korte versjonen (v.27–33) gir samtalen mellom Jesus og Peter — bekjennelsen og korreksjonen. Den lange versjonen inkluderer Jesu ord om etterfølgelse og korsveien, som knytter kristologi til disippelskap."
+  },
+  { nr: 11, title: "Nattverden — Den nye pakten i Jesu blod", kort: "Luk 22,14–20", lang: "Luk 22,7–23", utvidet: "Luk 22,7–46", utvidetNote: "Inkluderer Getsemane (22,39–46), der Jesus ber «ta dette begeret fra meg, men la din vilje skje.» Gir den emosjonelle dybden i Jesu offer: dette var ikke lett, men frivillig. En av Bibelens mest gripende scener.", type: "nt", category: "main", section: "nt",
+    teologisk: "Nattverden er Jesu egen tolkning av sin forestående død. Ved å bruke påskemåltidets elementer og si «denne kalk er den nye pakt i mitt blod» knytter Jesus korset direkte til hele GT-paktshistorien. Den nye pakten i Jer 31,31–34 oppfylles her. Nattverden er også bro til Hebreerbrevet og den nye paktens teologi.",
+    praktisk: "Nattverden er et levende rituale i alle kristne kirker — tverrkirkelig gjenkjennelig. Teksten gir kontekst for noe mange har sett eller deltatt i uten å forstå. For søkere gir det en konkret inngang til korsets betydning.",
+    pedagogisk: "Den korte versjonen (v.14–20) fokuserer på selve nattverdsinnstiftelsen. Den lange versjonen inkluderer forberedelsene og Judas' forræderi, som øker det narrative spenningsnivået."
+  },
+  // ALT: Fotvaskingen
+  { nr: "B5", title: "Jesus vasker disiplenes føtter — Johannes 13", kort: "Joh 13,1–17", lang: null, utvidet: null, type: "encounter", category: "encounter", section: "nt",
+    begrunnelse: "Kvelden før Jesus dør, vasker han disiplenes føtter — slavens oppgave. Teksten er en levende illustrasjon av Jesu vei: «Jeg er ikke kommet for å la meg tjene, men for å tjene.» Visuelt kraftfull og illustrasjonsvennlig. Utelatt fordi nattverden (tekst 11) allerede dekker den siste kvelden, og fordi korsfestelsen (tekst 12) er det ultimate uttrykket for den samme tjenende holdningen. Kan vurderes som tillegg til nattverdsteksten."
+  },
+  { nr: 12, title: "Korsfestelsen — Jesus dør for oss", kort: "Luk 23,32–43", lang: "Luk 23,32–49", utvidet: "Luk 23,1–49", utvidetNote: "Inkluderer rettssaken for Pilatus og Herodes, folkemengdens rop, og veien til Golgata. Gir den fulle dramatiske buen fra politisk justismord til Jesu tilgivelse på korset.", type: "nt", category: "main", section: "nt",
+    teologisk: "Korsfestelsen er evangeliets sentrum. Lukas' versjon inkluderer den unike fortellingen om røveren på korset som ber «Husk meg når du kommer i ditt rike» og får løftet «I dag skal du være med meg i paradis.» Dette er evangeliet i miniformat: en uverdig mann, et desperat rop, og en Frelser som tar imot.",
+    praktisk: "Røveren på korset er en av Bibelens mest gripende illustrasjoner på nåden — ingen fortjeneste, ingen forberedelse, bare et rop og et svar. For nye kristne og søkere er dette uhyre kraftfullt: Det er aldri for sent, og det handler ikke om å være god nok.",
+    pedagogisk: "Den korte versjonen (v.32–43) fokuserer på røveren og Jesu tilgivelse. Den lange versjonen inkluderer mørket, forhengets rivning og offiserens bekjennelse — symboler som knytter korset til skapelsen og tempelet."
+  },
+  { nr: 13, title: "Oppstandelsen — Jesus overvinner døden", kort: "Luk 24,1–8", lang: "Luk 24,1–12", utvidet: "Luk 24,1–35", utvidetNote: "Inkluderer Emmaus-vandringen (v.13–35), der den oppstandne Jesus går med to disipler og «åpner Skriftene» for dem. De kjenner ham igjen «da han brøt brødet.» En av Bibelens vakreste oppstandelsesfortellinger — gjenkjennelse, fellesskap, og Skriftens åpning.", type: "nt", category: "main", section: "nt",
+    teologisk: "Oppstandelsen er ikke bare en lykkelig slutt — den er Guds bekreftelse av at Jesu offer var tilstrekkelig, og at døden er beseiret. Engelens ord «Han er ikke her, han er stått opp» er kristendommens mest radikale påstand. Uten oppstandelsen er evangeliet tomt (jf. 1 Kor 15,14).",
+    praktisk: "Teksten er direkte knyttet til påske. Kvinnene som vitner gir et overraskende element — i antikken var kvinner ikke gyldige vitner, noe som styrker fortellingens troverdighet. Teksten inviterer til refleksjon: Hva betyr det hvis dette er sant?",
+    pedagogisk: "Den korte versjonen (v.1–8) gir selve oppdagelsen og engelens budskap. Den lange versjonen legger til Peters løp til graven og hans undring — en fin identifikasjonsfigur for leseren som selv lurer."
+  },
+  // ALT: Nikodemus
+  { nr: "A4", title: "Nikodemus og den nye fødsel — Johannes 3", kort: "Joh 3,1–21", lang: null, utvidet: null, type: "alt", category: "alt", section: "nt",
+    begrunnelse: "Jesus forklarer frelse direkte til en religiøs leder: «Dere må bli født på ny.» Teksten inneholder Joh 3,16 — verdens mest kjente bibelvers. Den er et sterkt alternativ til 1 Kor 15 fordi Jesus selv forklarer evangeliet. Utelatt fordi boken allerede har mye Johannesstoff (Joh 1), og fordi 1 Kor 15 gir en bredere oppsummering som inkluderer oppstandelsen eksplisitt."
+  },
+  { nr: 14, title: "Evangeliet oppsummert — Paulus' kjernebudskap", kort: "1 Kor 15,1–8", lang: "1 Kor 15,1–11", utvidet: null, utvidetNote: null, type: "nt", category: "main", section: "nt",
+    teologisk: "Her gir Paulus sin eksplisitte oppsummering av evangeliet: Kristus døde for våre synder etter Skriftene, ble begravet, og sto opp igjen den tredje dag etter Skriftene. Dette er den tidligste skriftlige bekjennelsen vi har — eldre enn evangeliene. Paulus understreker at dette ikke er hans oppfinnelse, men noe han «mottok».",
+    praktisk: "For en introduksjonsbok er det verdifullt å ha én tekst som sier eksplisitt: «Dette er evangeliet.» Paulus gjør det her uten lignelser eller fortelling — ren, klar forkynnelse. Teksten fungerer som en oppsummering av alt boken har vist gjennom fortellingene.",
+    pedagogisk: "Den korte versjonen (v.1–8) gir selve bekjennelsen og vitnelisten. Den lange versjonen inkluderer Paulus' personlige vitnesbyrd om nåden — fra forfølger til apostel — som gir evangeliet et ansikt."
+  },
+  // ALT: Galaterne
+  { nr: "A5", title: "Galaterne — Evangeliets renhet forsvart", kort: "Gal 2,15–21", lang: "Gal 3,1–14", utvidet: null, type: "alt", category: "alt", section: "nt",
+    begrunnelse: "Paulus kjemper i Galaterbrevet for at evangeliet ikke skal blandes med lovgjerninger. «Jeg er korsfestet med Kristus; jeg lever ikke lenger selv, men Kristus lever i meg» (2,20) er en av NTs kraftigste setninger om den kristne identiteten. Teksten er et sterkt alternativ eller tillegg til Hebreerbrevet (tekst 15) og gir en mer personlig og polemisk vinkel på forholdet mellom lov og nåde. Utelatt fordi Hebreerbrevet gjør den samme teologiske jobben på en mer systematisk måte, men Galaterbrevet kan vurderes som erstatning dersom redaksjonen ønsker en mer personlig og direkte tone."
+  },
+  { nr: 15, title: "Den nye pakten oppfyller den gamle — Hebreerbrevet", kort: "Heb 8,6–13", lang: "Heb 8,1–13", utvidet: "Heb 8,1–13; 9,11–15; 10,11–18", utvidetNote: "Tre nøkkelavsnitt fra Hebreerbrevet lest i sammenheng: den nye paktens overlegenhet (kap. 8), Kristus som øversteprest i den himmelske helligdommen (9,11–15), og det endegyldige offeret som gjør alle andre ofre overflødige (10,11–18). Hopper mellom kapitlene, men gir en komplett fremstilling av hvordan den nye pakt oppfyller den gamle.", type: "nt", category: "main", section: "nt",
+    teologisk: "Hebreerbrevet forklarer hvordan Jesus oppfyller hele GT-systemet med pakter, prester og ofringer. Kapittel 8 argumenterer for at Jesus er mellommann for en bedre pakt, basert på bedre løfter. Jeremia 31-sitatet viser at den nye pakt ikke var en plan B, men Guds plan hele veien — en pakt skrevet på hjertet, ikke på steintavler.",
+    praktisk: "Denne teksten knytter sammen trådene fra skapelsen via Abraham, Sinai-pakten og profetiene. For en leser som har fulgt bokens kronologiske linje gir dette en «aha-opplevelse»: Alt henger sammen. Det gir også et svar på et naturlig spørsmål: Hva er forholdet mellom det gamle og nye testamentet?",
+    pedagogisk: "Den korte versjonen (v.6–13) gir selve argumentet og Jeremia-sitatet. Den lange versjonen inkluderer bildet av Jesus som vår øversteprest i den himmelske helligdommen — et rikt bilde for dem som har fulgt pakts- og offerlinjen gjennom boken."
+  },
+  { nr: 16, title: "Alt blir nytt — Den nye himmel og den nye jord", kort: "Åp 21,1–5", lang: "Åp 21,1–8", utvidet: "Åp 21,1–22,5", utvidetNote: "Hele visjonen av den nye Jerusalem: byen som kommer ned fra himmelen, livets elv, livets tre (som knytter an til Edens hage), og Guds endegyldige nærvær. Sirkelen fra 1 Mosebok sluttes fullstendig — en vakker avslutning på hele Bibelens historie.", type: "nt", category: "main", section: "nt",
+    teologisk: "Åpenbaringen 21 er Bibelens siste store visjon: en ny himmel og en ny jord hvor Gud bor midt blant menneskene, tørker bort hver tåre, og gjør alle ting nye. Sirkelen fra 1 Mosebok sluttes — det tapte paradiset er gjenopprettet, men i enda herligere form. Døden, sorgen og smerten er borte.",
+    praktisk: "Teksten gir håp og fremtidsperspektiv. For nye kristne og søkere er det vesentlig å se at evangeliet ikke bare handler om tilgivelse for fortiden, men om en hel ny fremtid. Denne teksten gir boken en naturlig og kraftfull avslutning.",
+    pedagogisk: "Den korte versjonen (v.1–5) gir selve visjonen og Guds erklæring. Den lange versjonen (v.1–8) inkluderer invitasjonen til den tørstige og advarselen — evangeliet er også et kall til respons."
+  }
+];
+
+const principles = [
+  { title: "Kristosentrisk", text: "Hver tekst peker mot Jesus — enten direkte (NT) eller gjennom løfte, type og profeti (GT). Summen skal gi et helhetlig bilde av hvem Jesus er og hva evangeliet handler om." },
+  { title: "Kronologisk bue", text: "Tekstene følger Bibelens tidslinje fra skapelsen til fullendelsen. Dette gir narrativt driv og viser at Bibelen er én sammenhengende historie, ikke en samling løsrevne tekster." },
+  { title: "Balansert GT/NT", text: "5 tekster fra GT gir tilstrekkelig bakteppe (skapelse, fall, løfte, profeti) uten å miste fokus på Jesus. 11 tekster fra NT gir plass til Jesu liv, lære, død, oppstandelse og tolkningstradisjonen." },
+  { title: "Jul og påske", text: "Minst to tekster er direkte knyttet til jul (Jes 9 og Luk 2) og minst to til påske (Jes 53 og Luk 23). Dette aktualiserer boken som gave- og samtalebok i kirkeårets to største høytider." },
+  { title: "Illustrasjonsvennlig", text: "Tekstene er valgt med tanke på at de skal illustreres. Fortellende og billedrike tekster er prioritert der det er mulig, uten å ofre teologisk tyngde." },
+  { title: "Samtalevennlig", text: "Hver tekst skal kunne åpne for undring og samtale uten at det kreves forkunnskaper. Tekstene stiller spørsmål implisitt snarere enn å gi ferdige svar." },
+  { title: "Tverrkirkelig", text: "Utvalget unngår tekster som er sterkt knyttet til én konfesjonell tradisjon. Fokuset er på det felles kristne budskapet." }
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+
+function renderPrinciples() {
+  const grid = document.getElementById('principlesGrid');
+  grid.innerHTML = principles.map(p => `
+    <div class="principle-card">
+      <h4>${p.title}</h4>
+      <p>${p.text}</p>
+    </div>
+  `).join('');
+}
+
+function createCard(t) {
+  const isMain = t.category === 'main';
+  const typeClass = t.type === 'encounter' ? 'encounter' : t.type;
+  const badgeHtml = !isMain ? `<span class="alt-badge ${typeClass}">${t.type === 'encounter' ? 'Jesu møte' : 'Alternativ'}</span>` : '';
+
+  let bodyHtml = '';
+  if (isMain) {
+    const utvidetHtml = t.utvidet ? `
+      <div class="card-utvidet">
+        <div class="card-utvidet-label">Utvidet lesning</div>
+        <div class="card-utvidet-ref">${t.utvidet}</div>
+        <div class="card-utvidet-note">${t.utvidetNote}</div>
+      </div>` : '';
+
+    bodyHtml = `
+      ${utvidetHtml}
+      <div class="card-rationale">
+        <div class="rationale-item teologisk"><h4>Teologisk begrunnelse</h4><p>${t.teologisk}</p></div>
+        <div class="rationale-item praktisk"><h4>Praktisk relevans</h4><p>${t.praktisk}</p></div>
+        <div class="rationale-item pedagogisk"><h4>Pedagogisk note</h4><p>${t.pedagogisk}</p></div>
+      </div>`;
+  } else {
+    bodyHtml = `<div class="card-begrunnelse">${t.begrunnelse}</div>`;
+  }
+
+  const refsHtml = [
+    t.kort ? `<span class="ref-tag kort">Kort: ${t.kort}</span>` : '',
+    t.lang ? `<span class="ref-tag lang">Lang: ${t.lang}</span>` : '',
+    t.utvidet ? `<span class="ref-tag utvidet">Utvidet: ${t.utvidet}</span>` : ''
+  ].filter(Boolean).join('');
+
+  return `
+    <div class="text-card type-${typeClass}" data-category="${t.category}">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="card-nr">${t.nr}</div>
+        <div class="card-title-group">
+          <div class="card-title">${t.title}${badgeHtml}</div>
+          <div class="card-refs">${refsHtml}</div>
+        </div>
+        <div class="card-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">${bodyHtml}</div></div>
+    </div>`;
+}
+
+function renderCards() {
+  const gtGrid = document.getElementById('gtGrid');
+  const ntGrid = document.getElementById('ntGrid');
+
+  gtGrid.innerHTML = allTexts.filter(t => t.section === 'gt').map(createCard).join('');
+  ntGrid.innerHTML = allTexts.filter(t => t.section === 'nt').map(createCard).join('');
+}
+
+function renderTable() {
+  const mainTexts = allTexts.filter(t => t.category === 'main');
+  const table = document.getElementById('overviewTable');
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tittel</th>
+        <th>Kort versjon</th>
+        <th>Lang versjon</th>
+        <th>Utvidet lesning</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${mainTexts.map(t => `
+        <tr>
+          <td class="nr-cell">${t.nr}</td>
+          <td class="title-cell">${t.title}</td>
+          <td class="ref-cell">${t.kort}</td>
+          <td class="ref-cell">${t.lang || '—'}</td>
+          <td class="ref-cell">${t.utvidet || '—'}</td>
+        </tr>
+      `).join('')}
+    </tbody>`;
+}
+
+// ============================================================
+// ARC VISUALIZATION
+// ============================================================
+
+function renderArc() {
+  const svg = document.getElementById('arcSvg');
+  const w = 900, h = 160;
+  const padX = 40, padY = 25;
+
+  // All items in order for arc positions
+  const items = allTexts.map((t, i) => ({
+    ...t,
+    index: i
+  }));
+
+  const n = items.length;
+  const points = items.map((item, i) => {
+    const x = padX + (i / (n - 1)) * (w - 2 * padX);
+    // Parabolic arc — peak at center
+    const t = i / (n - 1);
+    const arcHeight = h - 2 * padY;
+    const y = h - padY - Math.sin(t * Math.PI) * arcHeight * 0.7;
+    return { x, y, item };
+  });
+
+  // Build smooth path
+  let pathD = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const curr = points[i];
+    const cpx1 = prev.x + (curr.x - prev.x) * 0.5;
+    const cpx2 = prev.x + (curr.x - prev.x) * 0.5;
+    pathD += ` C ${cpx1} ${prev.y}, ${cpx2} ${curr.y}, ${curr.x} ${curr.y}`;
+  }
+
+  let svgContent = `<path class="arc-path" d="${pathD}" />`;
+
+  // Dots and labels
+  points.forEach((p, i) => {
+    const item = p.item;
+    const colorMap = { gt: '#6B7F3A', nt: '#2B5C8A', alt: '#8B6B4A', encounter: '#7A5080' };
+    const fillMap = { gt: '#F2F5E8', nt: '#EBF2F8', alt: '#F8F2EB', encounter: '#F5EEF8' };
+    const color = colorMap[item.type];
+    const fill = fillMap[item.type];
+    const r = item.category === 'main' ? 6 : 4.5;
+    const dashClass = item.category !== 'main' ? ` class="arc-dot ${item.type}"` : ' class="arc-dot"';
+
+    svgContent += `<circle${dashClass} cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${color}" stroke-width="2" data-index="${i}" />`;
+
+    // Short labels for main texts
+    const shortLabel = typeof item.nr === 'number' ? item.nr : item.nr;
+    const labelY = p.y - r - 6;
+    svgContent += `<text class="arc-label" x="${p.x}" y="${labelY}" data-index="${i}" fill="${color}" font-weight="${item.category === 'main' ? '600' : '400'}" font-size="${item.category === 'main' ? '9' : '7'}">${shortLabel}</text>`;
+  });
+
+  svg.innerHTML = svgContent;
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+
+function setupFilters() {
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.text-card').forEach(card => {
+        const cat = card.dataset.category;
+        if (filter === 'all') card.style.display = '';
+        else if (filter === 'main') card.style.display = cat === 'main' ? '' : 'none';
+        else card.style.display = cat !== 'main' ? '' : 'none';
+      });
+    });
+  });
+}
+
+let allExpanded = false;
+function toggleAllCards() {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.text-card').forEach(card => {
+    if (allExpanded) card.classList.add('open');
+    else card.classList.remove('open');
+  });
+  document.querySelectorAll('.expand-btn').forEach(btn => {
+    btn.textContent = allExpanded ? 'Skjul alle detaljer' : 'Vis alle detaljer';
+  });
+}
+
+// ============================================================
+// SCROLL ANIMATIONS
+// ============================================================
+
+function setupScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.text-card').forEach(card => observer.observe(card));
+
+  // Arc animation
+  const arcObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelector('.arc-path')?.classList.add('visible');
+        document.querySelectorAll('.arc-dot, .arc-label').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), 100 + i * 60);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const arcSection = document.querySelector('.arc-visual');
+  if (arcSection) arcObserver.observe(arcSection);
+}
+
+// Active nav link
+function setupActiveNav() {
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ============================================================
+// INIT
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderPrinciples();
+  renderCards();
+  renderTable();
+  renderArc();
+  setupFilters();
+  setupScrollAnimations();
+  setupActiveNav();
+
+  document.getElementById('expandAll').addEventListener('click', toggleAllCards);
+});
+</script>
+</body>
+</html>
